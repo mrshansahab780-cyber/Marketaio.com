@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketaio — Best Deals on Daraz, Amazon & AliExpress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;transition:background 0.3s,color 0.3s,border-color 0.3s}
+:root{
+  --y:#ffcd00;--yd:#d4a800;
+  --dark:#192230;--mid:#3d474e;--charcoal:#2c2f38;
+  --bg:#f8f7f4;--bg2:#ffffff;--bg3:#f0ede8;
+  --text:#1a1a1a;--text2:#555555;--text3:#888888;
+  --border:#e8e3dc;--card:#ffffff;--nav:#ffffff;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#192230;--bg2:#1e2a38;--bg3:#2c3a4a;
+  --text:#f0ede8;--text2:#a0aab4;--text3:#6b7280;
+  --border:#2c3a4a;--card:#1e2a38;--nav:#192230;
+  --shadow:0 4px 24px rgba(0,0,0,0.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,205,0,0.4)}60%{box-shadow:0 0 0 10px rgba(255,205,0,0)}}
+
+/* NAV */
+nav{
+  background:var(--nav);
+  border-bottom:1px solid var(--border);
+  padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:66px;position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(0,0,0,0.05);
+  animation:fadeIn 0.5s ease;
+}
+.logo{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;color:var(--text);letter-spacing:-0.3px;text-decoration:none}
+.logo span{color:var(--y)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);font-size:13.5px;text-decoration:none;font-weight:500;position:relative;padding-bottom:4px;transition:color 0.2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--y);border-radius:2px;transition:width 0.25s}
+.nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:12px}
+.search-bar{background:var(--bg3);border:1px solid var(--border);border-radius:24px;padding:8px 16px;display:flex;align-items:center;gap:8px;transition:border-color 0.2s}
+.search-bar:focus-within{border-color:var(--y)}
+.search-bar input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:160px;font-family:'Inter',sans-serif}
+.search-bar input::placeholder{color:var(--text3)}
+.icon-btn{background:var(--bg3);border:1px solid var(--border);border-radius:50%;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:17px;transition:all 0.2s;position:relative}
+.icon-btn:hover{border-color:var(--y);color:var(--y)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--y);color:#192230;font-size:9px;font-weight:800;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-cta{background:var(--y);color:#192230;border:none;padding:10px 22px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.nav-cta:hover{background:var(--yd);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,205,0,0.3)}
+
+/* HERO */
+.hero{
+  background:var(--bg2);
+  padding:5rem 2.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+  position:relative;overflow:hidden;min-height:520px;
+}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,205,0,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{animation:slideRight 0.7s ease both;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,205,0,0.1);border:1px solid rgba(255,205,0,0.3);color:#8a6000;padding:6px 14px;border-radius:24px;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.4rem}
+[data-theme="dark"] .hero-tag{color:var(--y)}
+.tag-dot{width:7px;height:7px;border-radius:50%;background:var(--y);animation:pulse 2s infinite}
+.hero h1{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:var(--text);line-height:1.18;margin-bottom:1.1rem;letter-spacing:-0.5px}
+.hero h1 em{color:var(--y);font-style:italic}
+.hero-p{color:var(--text2);font-size:15.5px;line-height:1.75;max-width:430px;margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.4rem}
+.btn-main{background:var(--y);color:#192230;border:none;padding:14px 30px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{background:var(--yd);transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,205,0,0.35)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border);padding:14px 26px;border-radius:8px;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.btn-ghost:hover{border-color:var(--y);color:var(--y)}
+.hero-stats{display:flex;gap:2.5rem}
+.hstat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text)}
+.hstat-num span{color:var(--y)}
+.hstat-label{font-size:11px;color:var(--text3);font-weight:500;margin-top:2px}
+.hero-visual{position:relative;height:440px;animation:scaleIn 0.8s 0.15s ease both;z-index:2}
+.hero-img-main{width:100%;height:380px;object-fit:cover;border-radius:20px;display:block}
+.hero-img-float{position:absolute;bottom:-10px;left:-24px;width:165px;height:175px;object-fit:cover;border-radius:14px;border:4px solid var(--bg2);animation:float 4.5s ease-in-out infinite;box-shadow:var(--shadow)}
+.hero-badge-float{position:absolute;top:24px;right:-12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);animation:float 4.5s 2s ease-in-out infinite;min-width:90px}
+.hbf-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--y)}
+.hbf-label{font-size:10px;color:var(--text3);font-weight:500;margin-top:2px}
+
+/* PLATFORMS STRIP */
+.platforms{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.plat-label{font-size:12px;color:var(--text3);font-weight:500;white-space:nowrap}
+.plat-chips{display:flex;gap:10px;flex-wrap:wrap}
+.pchip{display:flex;align-items:center;gap:7px;padding:7px 16px;border-radius:24px;font-size:12px;font-weight:600;border:1px solid;cursor:pointer;transition:all 0.2s}
+.pchip:hover{transform:translateY(-2px)}
+.pc-dz{color:#c04800;border-color:rgba(192,72,0,0.25);background:rgba(192,72,0,0.06)}
+.pc-az{color:#8a6000;border-color:rgba(138,96,0,0.25);background:rgba(255,205,0,0.07)}
+.pc-ali{color:#9b2c2c;border-color:rgba(155,44,44,0.25);background:rgba(155,44,44,0.06)}
+[data-theme="dark"] .pc-az{color:var(--y)}
+.pdot{width:7px;height:7px;border-radius:50%}
+
+/* SECTION COMMON */
+section{padding:4rem 2.5rem}
+.sec-eyebrow{font-size:11px;font-weight:600;color:var(--y);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.sec-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text);line-height:1.25}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.sec-link{font-size:13px;color:var(--y);cursor:pointer;font-weight:600;display:flex;align-items:center;gap:5px;text-decoration:none;white-space:nowrap;transition:gap 0.2s}
+.sec-link:hover{gap:8px}
+
+/* CATEGORIES */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.cat{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:all 0.25s;box-shadow:var(--shadow)}
+.cat:hover,.cat.act{border-color:var(--y);transform:translateY(-5px);box-shadow:0 14px 36px rgba(255,205,0,0.15)}
+.cat-img{width:68px;height:68px;border-radius:12px;object-fit:cover;margin:0 auto 12px;display:block;border:2px solid var(--border);transition:border-color 0.25s}
+.cat:hover .cat-img,.cat.act .cat-img{border-color:var(--y)}
+.cat-name{font-size:12px;font-weight:600;color:var(--text)}
+.cat-count{font-size:10px;color:var(--text3);margin-top:3px}
+
+/* FEATURED COLLECTIONS */
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feat-big{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;height:360px}
+.feat-big img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.45s}
+.feat-big:hover img{transform:scale(1.06)}
+.feat-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent 0%,rgba(25,34,48,0.88) 100%);padding:1.75rem;border-radius:0 0 18px 18px}
+.feat-overlay h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:5px}
+.feat-overlay p{font-size:13px;color:rgba(255,255,255,0.75)}
+.ybadge{background:var(--y);color:#192230;font-size:10px;font-weight:800;padding:4px 12px;border-radius:24px;display:inline-block;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
+.feat-right{display:flex;flex-direction:column;gap:20px}
+.feat-sm{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;flex:1}
+.feat-sm img{width:100%;height:168px;object-fit:cover;display:block;transition:transform 0.45s}
+.feat-sm:hover img{transform:scale(1.07)}
+.feat-sm-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(25,34,48,0.82));padding:1.1rem;border-radius:0 0 14px 14px}
+.feat-sm-overlay h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:3px}
+.feat-sm-overlay p{font-size:11px;color:rgba(255,255,255,0.7)}
+
+/* PRODUCTS */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.8rem}
+.fbtn{background:var(--card);border:1.5px solid var(--border);border-radius:24px;padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);font-family:'Inter',sans-serif;transition:all 0.2s}
+.fbtn:hover,.fbtn.act{background:rgba(255,205,0,0.1);border-color:rgba(255,205,0,0.4);color:#8a6000}
+[data-theme="dark"] .fbtn:hover,[data-theme="dark"] .fbtn.act{color:var(--y)}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.28s;box-shadow:var(--shadow);animation:fadeUp 0.5s ease both}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,0.13);border-color:rgba(255,205,0,0.3)}
+.pcard-img{height:210px;overflow:hidden;position:relative;background:var(--bg3)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s}
+.pcard:hover .pcard-img img{transform:scale(1.09)}
+.ptag{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;padding:3px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:0.3px}
+.tag-dz{background:rgba(192,72,0,0.15);color:#c04800}
+.tag-az{background:rgba(255,205,0,0.18);color:#8a6000}
+.tag-ali{background:rgba(155,44,44,0.15);color:#9b2c2c}
+[data-theme="dark"] .tag-az{color:#d4a800}
+.disc-badge{position:absolute;top:10px;left:10px;background:var(--y);color:#192230;font-size:9px;font-weight:800;padding:3px 9px;border-radius:10px}
+.wish-btn{position:absolute;bottom:10px;right:10px;background:var(--card);border:1px solid var(--border);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity 0.2s,color 0.2s,border-color 0.2s;color:var(--text3);font-size:16px}
+.pcard:hover .wish-btn{opacity:1}
+.wish-btn:hover{color:#e53935;border-color:#e53935}
+.pinfo{padding:15px}
+.pcat-tag{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px}
+.pname{font-size:14px;font-weight:600;color:var(--text);line-height:1.45;margin-bottom:8px}
+.prating{display:flex;align-items:center;gap:5px;margin-bottom:9px}
+.pstars{color:var(--y);font-size:12px;letter-spacing:1px}
+.prnum{font-size:11px;color:var(--text3)}
+.pbottom{display:flex;align-items:center;justify-content:space-between}
+.pprice{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text)}
+.pprice span{color:var(--y)}
+.pprice small{font-size:11px;color:var(--text3);font-family:'Inter',sans-serif;font-weight:400;display:block;line-height:1.3}
+.btn-buy{background:var(--y);color:#192230;border:none;padding:9px 15px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s}
+.btn-buy:hover{background:var(--yd);transform:scale(1.05)}
+
+/* GIRLS / WOMEN SECTION */
+.girls-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.girls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:2rem}
+.gcard{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;box-shadow:var(--shadow);transition:all 0.3s}
+.gcard:hover{transform:translateY(-7px);box-shadow:0 22px 52px rgba(0,0,0,0.16)}
+.gcard img{width:100%;height:300px;object-fit:cover;display:block;transition:transform 0.45s}
+.gcard:hover img{transform:scale(1.07)}
+.gcard-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent 0%,rgba(25,34,48,0.9) 100%);padding:1.5rem;border-radius:0 0 18px 18px}
+.gcard-badge{display:inline-block;background:var(--y);color:#192230;font-size:9px;font-weight:800;padding:4px 11px;border-radius:24px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.gcard-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:3px}
+.gcard-sub{font-size:11px;color:rgba(255,255,255,0.68);margin-bottom:5px}
+.gcard-price{font-size:13px;font-weight:700;color:var(--y)}
+
+/* STATS ROW */
+.stats-row{background:var(--dark);padding:2.5rem 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+[data-theme="dark"] .stats-row{background:var(--charcoal)}
+.stat-item{text-align:center;padding:1.5rem 1rem;border-right:1px solid rgba(255,255,255,0.07)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--y);margin-bottom:5px}
+.stat-label{font-size:12px;color:#a0aab4;font-weight:400}
+
+/* FAQ */
+.faq-section{background:var(--bg)}
+.faq-wrap{max-width:720px;margin:2rem auto 0}
+.faq-item{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color 0.25s}
+.faq-item.open{border-color:rgba(255,205,0,0.5)}
+.faq-q{padding:18px 22px;font-size:14.5px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;gap:1rem}
+.faq-q i{color:var(--text3);font-size:20px;flex-shrink:0;transition:transform 0.3s,color 0.2s}
+.faq-item.open .faq-q i{transform:rotate(45deg);color:var(--y)}
+.faq-a{padding:0 22px;font-size:13.5px;color:var(--text2);line-height:1.75;max-height:0;overflow:hidden;transition:all 0.35s ease}
+.faq-item.open .faq-a{max-height:200px;padding:0 22px 18px}
+
+/* NEWSLETTER */
+.newsletter{background:var(--dark);padding:5rem 2.5rem;text-align:center}
+[data-theme="dark"] .newsletter{background:#111820}
+.nl-eyebrow{font-size:11px;color:var(--y);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.nl-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-0.3px}
+.nl-sub{font-size:15px;color:#a0aab4;margin-bottom:2.5rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.nl-form{display:flex;gap:12px;max-width:460px;margin:0 auto}
+.nl-input{flex:1;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.12);border-radius:10px;padding:14px 18px;color:#fff;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s}
+.nl-input::placeholder{color:rgba(255,255,255,0.35)}
+.nl-input:focus{border-color:var(--y)}
+.nl-btn{background:var(--y);color:#192230;border:none;padding:14px 26px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:all 0.2s}
+.nl-btn:hover{background:var(--yd);transform:translateY(-1px)}
+.nl-note{font-size:11.5px;color:#4b5563;margin-top:12px}
+
+/* FOOTER */
+footer{background:var(--dark);padding:3rem 2.5rem;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;border-top:1px solid rgba(255,255,255,0.05)}
+[data-theme="dark"] footer{background:#0e1520}
+.fb .flogo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#fff;margin-bottom:12px;display:block;text-decoration:none}
+.fb .flogo span{color:var(--y)}
+.fb p{color:#6b7280;font-size:12.5px;line-height:1.75;margin-bottom:18px}
+.social-row{display:flex;gap:9px}
+.soc{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#6b7280;font-size:16px;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.soc:hover{border-color:var(--y);color:var(--y)}
+.fc h4{font-size:10.5px;font-weight:700;color:#9ca3af;margin-bottom:16px;letter-spacing:1.5px;text-transform:uppercase}
+.fc ul{list-style:none}
+.fc ul li{margin-bottom:9px}
+.fc ul li a{color:#6b7280;font-size:12.5px;text-decoration:none;transition:color 0.2s}
+.fc ul li a:hover{color:var(--y)}
+.foot-bot{background:#0a0f16;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;border-top:1px solid rgba(255,255,255,0.04)}
+.foot-bot p{color:#374151;font-size:11.5px}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 1.2rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:3rem 1.2rem;gap:2rem}
+  .hero h1{font-size:30px}
+  .hero-visual{height:260px}
+  .hero-img-main{height:240px}
+  .hero-img-float{display:none}
+  .hero-badge-float{top:10px;right:0;padding:9px 11px}
+  .featured{grid-template-columns:1fr}
+  .girls-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr;gap:2rem}
+  .nl-form{flex-direction:column}
+  section{padding:2.5rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Marketa<span>io</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#women">Fashion</a></li>
+    <li><a href="#products">Deals</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#newsletter">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-bar">
+      <i class="ti ti-search" style="color:#888;font-size:15px"></i>
+      <input type="text" placeholder="Search products...">
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">
+      <i class="ti ti-moon" id="themeIcon"></i>
+    </button>
+    <button class="icon-btn" title="Wishlist">
+      <i class="ti ti-heart"></i>
+    </button>
+    <button class="nav-cta">
+      <i class="ti ti-shopping-cart"></i> Cart
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      New Season Arrivals 2024
+    </div>
+    <h1>Discover Your<br>Perfect Style,<br><em>Curated</em> For You</h1>
+    <p class="hero-p">Shop top products from Daraz, Amazon & AliExpress — reviewed, compared, and delivered. Your one-stop affiliate shopping hub.</p>
+    <div class="hero-btns">
+      <button class="btn-main" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Shop Now <i class="ti ti-arrow-right"></i>
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+        Browse Categories
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hstat-num">50k<span>+</span></div>
+        <div class="hstat-label">Happy Customers</div>
+      </div>
+      <div>
+        <div class="hstat-num">900<span>+</span></div>
+        <div class="hstat-label">Products Listed</div>
+      </div>
+      <div>
+        <div class="hstat-num">3<span>x</span></div>
+        <div class="hstat-label">Platforms</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img class="hero-img-main"
+      src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80"
+      alt="Fashion shopping"
+      onerror="this.src='https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&q=80'">
+    <img class="hero-img-float"
+      src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=300&q=80"
+      alt="Shopping bags"
+      onerror="this.style.display='none'">
+    <div class="hero-badge-float">
+      <div class="hbf-num">4.9 <i class="ti ti-star" style="color:#ffcd00;font-size:15px"></i></div>
+      <div class="hbf-label">Avg. Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS STRIP -->
+<div class="platforms">
+  <span class="plat-label">We shop from:</span>
+  <div class="plat-chips">
+    <div class="pchip pc-dz"><div class="pdot" style="background:#c04800"></div>Daraz.pk — Pakistan</div>
+    <div class="pchip pc-az"><div class="pdot" style="background:#ffcd00"></div>Amazon — International</div>
+    <div class="pchip pc-ali"><div class="pdot" style="background:#9b2c2c"></div>AliExpress — Worldwide</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" style="background:var(--bg)">
+  <div class="sec-top">
+    <div>
+      <div class="sec-eyebrow">Browse</div>
+      <h2 class="sec-title">Top Categories</h2>
+    </div>
+    <a href="#" class="sec-link">View all <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="cats">
+    <div class="cat act">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=150&q=70" alt="Tech">
+      <div class="cat-name">Tech & Gadgets</div><div class="cat-count">240+ items</div>
+    </div>
+    <div class="cat">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=150&q=70" alt="Fashion">
+      <div class="cat-name">Women Fashion</div><div class="cat-count">180+ items</div>
+    </div>
+    <div class="cat">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=150&q=70" alt="Skincare">
+      <div class="cat-name">Skin & Beauty</div><div class="cat-count">150+ items</div>
+    </div>
+    <div class="cat">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=150&q=70" alt="Health">
+      <div class="cat-name">Health & Wellness</div><div class="cat-count">120+ items</div>
+    </div>
+    <div class="cat">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&q=70" alt="Accessories">
+      <div class="cat-name">Accessories</div><div class="cat-count">200+ items</div>
+    </div>
+    <div class="cat">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=150&q=70" alt="All">
+      <div class="cat-name">All Products</div><div class="cat-count">900+ items</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTIONS -->
+<section style="background:var(--bg2)">
+  <div class="sec-top">
+    <div>
+      <div class="sec-eyebrow">Curated</div>
+      <h2 class="sec-title">Featured Collections</h2>
+    </div>
+    <a href="#" class="sec-link">See all <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="featured">
+    <div class="feat-big">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&q=80" alt="Fashion Collection">
+      <div class="feat-overlay">
+        <span class="ybadge">New Season</span>
+        <h3>Summer Fashion 2024</h3>
+        <p>From Rs 1,200 — Daraz.pk</p>
+      </div>
+    </div>
+    <div class="feat-right">
+      <div class="feat-sm">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80" alt="Beauty">
+        <div class="feat-sm-overlay">
+          <h4>Skincare Essentials</h4>
+          <p>From $9.99 — Amazon</p>
+        </div>
+      </div>
+      <div class="feat-sm">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Tech">
+        <div class="feat-sm-overlay">
+          <h4>Latest Tech Picks</h4>
+          <p>From $14.99 — AliExpress</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="background:var(--bg)">
+  <div class="sec-top">
+    <div>
+      <div class="sec-eyebrow">Popular</div>
+      <h2 class="sec-title">Featured Products</h2>
+    </div>
+    <a href="#" class="sec-link">See all <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="filters">
+    <button class="fbtn act" onclick="filterClick(this)">All Products</button>
+    <button class="fbtn" onclick="filterClick(this)">Daraz Only</button>
+    <button class="fbtn" onclick="filterClick(this)">Amazon Only</button>
+    <button class="fbtn" onclick="filterClick(this)">AliExpress Only</button>
+    <button class="fbtn" onclick="filterClick(this)">Under Rs 2000</button>
+    <button class="fbtn" onclick="filterClick(this)">Best Rated</button>
+  </div>
+  <div class="products">
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=75" alt="Headphones">
+        <span class="ptag tag-az">Amazon</span>
+        <span class="disc-badge">-30%</span>
+        <button class="wish-btn" title="Wishlist"><i class="ti ti-heart"></i></button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat-tag">Tech / Audio</div>
+        <div class="pname">Wireless Headphones Pro Max</div>
+        <div class="prating"><span class="pstars">★★★★★</span><span class="prnum">4.8 (2.1k)</span></div>
+        <div class="pbottom">
+          <div class="pprice"><span>$24.99</span><small>~Rs 6,950</small></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=75" alt="Serum">
+        <span class="ptag tag-dz">Daraz</span>
+        <span class="disc-badge">-40%</span>
+        <button class="wish-btn" title="Wishlist"><i class="ti ti-heart"></i></button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat-tag">Skin & Beauty</div>
+        <div class="pname">Vitamin C Brightening Serum</div>
+        <div class="prating"><span class="pstars">★★★★☆</span><span class="prnum">4.4 (876)</span></div>
+        <div class="pbottom">
+          <div class="pprice"><span>Rs 1,299</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=75" alt="Watch">
+        <span class="ptag tag-ali">AliExpress</span>
+        <button class="wish-btn" title="Wishlist"><i class="ti ti-heart"></i></button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat-tag">Accessories</div>
+        <div class="pname">Smart Watch Series X</div>
+        <div class="prating"><span class="pstars">★★★★★</span><span class="prnum">4.7 (5.4k)</span></div>
+        <div class="pbottom">
+          <div class="pprice"><span>$32.00</span><small>~Rs 8,900</small></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=75" alt="Bag">
+        <span class="ptag tag-dz">Daraz</span>
+        <span class="disc-badge">-25%</span>
+        <button class="wish-btn" title="Wishlist"><i class="ti ti-heart"></i></button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat-tag">Women Fashion</div>
+        <div class="pname">Premium Leather Tote Bag</div>
+        <div class="prating"><span class="pstars">★★★★☆</span><span class="prnum">4.3 (312)</span></div>
+        <div class="pbottom">
+          <div class="pprice"><span>Rs 2,499</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&q=75" alt="Laptop stand">
+        <span class="ptag tag-az">Amazon</span>
+        <button class="wish-btn" title="Wishlist"><i class="ti ti-heart"></i></button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat-tag">Tech / Computing</div>
+        <div class="pname">Ergonomic Laptop Stand Aluminum</div>
+        <div class="prating"><span class="pstars">★★★★★</span><span class="prnum">4.9 (8.2k)</span></div>
+        <div class="pbottom">
+          <div class="pprice"><span>$19.99</span><small>~Rs 5,570</small></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=75" alt="Fitness bands">
+        <span class="ptag tag-ali">AliExpress</span>
+        <span class="disc-badge">-15%</span>
+        <button class="wish-btn" title="Wishlist"><i class="ti ti-heart"></i></button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat-tag">Health & Wellness</div>
+        <div class="pname">Resistance Bands Set (5 Levels)</div>
+        <div class="prating"><span class="pstars">★★★★☆</span><span class="prnum">4.6 (3.1k)</span></div>
+        <div class="pbottom">
+          <div class="pprice"><span>$12.00</span><small>~Rs 3,340</small></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WOMEN'S PICKS -->
+<section id="women" class="girls-section">
+  <div class="sec-top">
+    <div>
+      <div class="sec-eyebrow">Women's Picks</div>
+      <h2 class="sec-title">Style Inspiration This Week</h2>
+    </div>
+    <a href="#" class="sec-link">Shop all <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="girls-grid">
+    <div class="gcard">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Fashion girl">
+      <div class="gcard-overlay">
+        <span class="gcard-badge">New Arrivals</span>
+        <div class="gcard-title">Summer Collection</div>
+        <div class="gcard-sub">Daraz.pk — Women Fashion</div>
+        <div class="gcard-price">From Rs 1,200 →</div>
+      </div>
+    </div>
+    <div class="gcard">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Beauty girl">
+      <div class="gcard-overlay">
+        <span class="gcard-badge" style="background:#3d474e;color:#ffcd00">Best Seller</span>
+        <div class="gcard-title">Skincare Routine Kit</div>
+        <div class="gcard-sub">Amazon — Beauty & Skin</div>
+        <div class="gcard-price">From $15.99 →</div>
+      </div>
+    </div>
+    <div class="gcard">
+      <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=600&q=80" alt="Shopping girl">
+      <div class="gcard-overlay">
+        <span class="gcard-badge" style="background:#9b2c2c;color:#fff">50% Off</span>
+        <div class="gcard-title">Makeup & Beauty Bundle</div>
+        <div class="gcard-sub">AliExpress — Cosmetics</div>
+        <div class="gcard-price">From $9.50 →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS ROW -->
+<div class="stats-row">
+  <div class="stat-item">
+    <div class="stat-num">50k+</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">900+</div>
+    <div class="stat-label">Products Listed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Platforms Covered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Deals Updated</div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="sec-top" style="max-width:720px;margin-left:auto;margin-right:auto;margin-bottom:0">
+    <div>
+      <div class="sec-eyebrow">FAQs</div>
+      <h2 class="sec-title">Got Questions? We've Got Answers.</h2>
+    </div>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item open">
+      <div class="faq-q">What platforms does Marketaio cover? <i class="ti ti-plus"></i></div>
+      <div class="faq-a">We cover three major platforms: Daraz.pk for Pakistan-based shopping, Amazon for international products, and AliExpress for worldwide deals. All links are affiliate links — we earn a small commission at no extra cost to you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are your product reviews honest? <i class="ti ti-plus"></i></div>
+      <div class="faq-a">Absolutely. Our team researches every product before recommending it. We show real ratings, genuine user reviews, and honest comparisons to help you make the best buying decision every time.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I get the best deal? <i class="ti ti-plus"></i></div>
+      <div class="faq-a">Use our filter tools to compare prices across platforms. Check our Deals section updated daily, and subscribe to our newsletter to get exclusive discount alerts before anyone else.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is Marketaio available for Pakistani customers? <i class="ti ti-plus"></i></div>
+      <div class="faq-a">Yes! We show prices in both PKR and USD. Daraz.pk deals are specifically curated for Pakistani shoppers, while Amazon and AliExpress products include international shipping details.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are there any discounts or promotions available? <i class="ti ti-plus"></i></div>
+      <div class="faq-a">We regularly post Flash Deals, seasonal sales, and exclusive coupon codes from all three platforms. Subscribe to our newsletter and follow us on social media to never miss a deal!</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="newsletter">
+  <div class="nl-eyebrow">Newsletter</div>
+  <h2 class="nl-title">Get Exclusive Deals First</h2>
+  <p class="nl-sub">Join 50,000+ smart shoppers. Get 20% off your first order just by subscribing to our weekly newsletter.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Enter your email address">
+    <button class="nl-btn">Subscribe <i class="ti ti-arrow-right"></i></button>
+  </div>
+  <p class="nl-note">No spam, ever. Unsubscribe anytime. We respect your privacy.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fb">
+    <a href="#" class="flogo">Marketa<span>io</span></a>
+    <p>Pakistan's trusted affiliate shopping hub. We curate the best deals from Daraz, Amazon & AliExpress so you don't have to.</p>
+    <div class="social-row">
+      <a href="#" class="soc"><i class="ti ti-brand-instagram"></i></a>
+      <a href="#" class="soc"><i class="ti ti-brand-facebook"></i></a>
+      <a href="#" class="soc"><i class="ti ti-brand-tiktok"></i></a>
+      <a href="#" class="soc"><i class="ti ti-brand-youtube"></i></a>
+      <a href="#" class="soc"><i class="ti ti-brand-whatsapp"></i></a>
+    </div>
+  </div>
+  <div class="fc">
+    <h4>Categories</h4>
+    <ul>
+      <li><a href="#">Tech & Gadgets</a></li>
+      <li><a href="#">Women Fashion</a></li>
+      <li><a href="#">Skin & Beauty</a></li>
+      <li><a href="#">Health & Wellness</a></li>
+      <li><a href="#">Accessories</a></li>
+    </ul>
+  </div>
+  <div class="fc">
+    <h4>Platforms</h4>
+    <ul>
+      <li><a href="#">Shop on Daraz</a></li>
+      <li><a href="#">Shop on Amazon</a></li>
+      <li><a href="#">Shop on AliExpress</a></li>
+      <li><a href="#">Compare Prices</a></li>
+    </ul>
+  </div>
+  <div class="fc">
+    <h4>Marketaio</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Affiliate Disclosure</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="foot-bot">
+  <p>© 2024 Marketaio — All affiliate links are disclosed.</p>
+  <p style="color:#374151;font-size:11px">Daraz &bull; Amazon &bull; AliExpress</p>
+</div>
+
+<script>
+// DARK / LIGHT MODE
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+let dark = false;
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+  themeIcon.className = dark ? 'ti ti-sun' : 'ti ti-moon';
+});
+
+// CATEGORY ACTIVE
+document.querySelectorAll('.cat').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.cat').forEach(x => x.classList.remove('act'));
+    c.classList.add('act');
+  });
+});
+
+// FILTER BUTTONS
+function filterClick(btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+}
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// WISHLIST BUTTON TOGGLE
+document.querySelectorAll('.wish-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const icon = btn.querySelector('i');
+    if (icon.classList.contains('ti-heart')) {
+      icon.className = 'ti ti-heart-filled';
+      btn.style.color = '#e53935';
+      btn.style.borderColor = '#e53935';
+    } else {
+      icon.className = 'ti ti-heart';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }
+  });
+});
+
+// SCROLL ANIMATION
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.pcard, .cat, .gcard, .faq-item, .stat-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
